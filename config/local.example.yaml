@@ -1,0 +1,14 @@
+zotero:
+  sqlite_path: "/path/to/zotero.sqlite"
+  storage_dir: "/path/to/Zotero/storage"
+
+output:
+  note_root: "notes/literature"
+  index_file: "notes/literature/Literature Index.md"
+
+taxonomy:
+  path: "config/taxonomy.yaml"
+
+template:
+  path: "templates/literature-note-template.md"
+

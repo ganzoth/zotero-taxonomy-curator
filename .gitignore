@@ -1,0 +1,29 @@
+# Local configuration
+config/local.yaml
+
+# Zotero private data
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+storage/
+*.pdf
+
+# Generated data and private notes
+output/
+intermediate/
+temp/
+logs/
+notes/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+

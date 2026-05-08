@@ -1,0 +1,88 @@
+version: "0.1.0"
+domain:
+  name: "vehicle-routing-and-transport-optimization"
+  description: "Example taxonomy for VRP, DARP, EVRP, DRT, and related routing papers."
+
+canonical_tag_style: lowercase-hyphen
+
+base_tags:
+  - literature-note
+  - reading-note
+  - routing-paper
+
+categories:
+  document_type:
+    description: "Paper type."
+    tags:
+      research-article: {}
+      review-paper: {}
+      systematic-review: {}
+      bibliometric-review: {}
+
+  problem_family:
+    description: "Routing problem family."
+    tags:
+      vrp: {}
+      darp: {}
+      evrp: {}
+      pdp: {}
+      drt: {}
+      tsp: {}
+      multi-echelon-routing: {}
+
+  service_context:
+    description: "Operational service context."
+    tags:
+      last-mile-logistics: {}
+      ride-sharing: {}
+      demand-responsive-transport: {}
+      cold-chain-logistics: {}
+      waste-collection: {}
+
+  problem_features:
+    description: "Core constraints, information structure, or operational features."
+    tags:
+      time-window: {}
+      capacity-constraint: {}
+      dynamic: {}
+      stochastic: {}
+      time-dependent: {}
+      partial-recharging: {}
+
+  objective:
+    description: "Objective or evaluation direction."
+    tags:
+      min-cost: {}
+      min-time: {}
+      min-emission: {}
+      max-profit: {}
+      max-service-quality: {}
+
+  method_family:
+    description: "Model or algorithm family."
+    tags:
+      milp: {}
+      stochastic-programming: {}
+      mdp: {}
+      column-generation: {}
+      branch-and-price: {}
+      benders: {}
+      alns: {}
+      reinforcement-learning: {}
+
+  data_and_evidence:
+    description: "Experimental evidence and data type."
+    tags:
+      benchmark: {}
+      simulation: {}
+      real-world-case: {}
+      sensitivity-analysis: {}
+
+aliases:
+  VRP: vrp
+  DARP: darp
+  EVRP: evrp
+  ALNS: alns
+
+candidate_terms: []
+
