@@ -8,7 +8,9 @@ description: >-
   Chinese close-reading notes, maps original tags to a controlled taxonomy,
   initializes local config and empty taxonomy, handles review/survey papers with
   review_scope_tags, writes model and formula sections with LaTeX evidence
-  discipline, and updates literature indexes for any research field.
+  discipline, maintains machine-readable comparison metrics, evidence-linked
+  claim cards, reproduction companions, Zotero/Obsidian deep links, and
+  literature indexes for any research field.
 ---
 
 # Zotero Taxonomy Curator
@@ -91,6 +93,42 @@ When extracting material for a future literature review:
   itself and the evidence justify them;
 - do not create citations, DOIs, page numbers, or result values that were not
   present in the source evidence.
+
+### Deep links and figures
+
+- Give every inserted figure and every transcribed key formula a stable Obsidian
+  block ID and use internal links from result and evidence tables.
+- Link an embedded source figure to its Zotero PDF page.
+- If a matching Zotero annotation key already exists, use
+  `zotero://open-pdf/library/items/<pdf_key>?page=<page>&annotation=<key>` for
+  exact-region navigation.
+- If no annotation key exists, fall back to the correct page. Never invent an
+  annotation key or write directly to the Zotero SQLite database.
+- Place each figure next to its interpretation. For quantitative plots, explain
+  axes, compared series, trend, decisive number, operating condition, and what
+  the figure does not prove.
+
+### Machine-readable metrics and status
+
+- Put domain-defined quantitative values in `comparison_metrics` and categorical
+  comparison fields in `comparison_dimensions`. Use stable keys and record only
+  values supported by the paper.
+- Leave unknown values empty. Put derivations, units, measurement boundaries,
+  and caveats in the body instead of promoting unsupported values to frontmatter.
+- Track `reading_status`, `reproduction_status`, `reproduced`, `verified`,
+  `citation_ready`, and `needs_metadata_fix`. Do not mark a paper reproduced or
+  citation-ready until the corresponding checks actually passed.
+
+### Research execution
+
+- Add a compact mechanism map when three or more dependent relations matter.
+- Add a key-result table, claim-evidence matrix, measurement-boundary table,
+  cautious citation-ready claim cards, target-system migration assessment, and
+  reproduction module for core papers.
+- A reproduction companion must identify source equations/parameters, expected
+  outputs, acceptance criteria, generated artifacts, and unresolved gaps.
+- Maintain a cross-paper comparison page and a claim bank when the library has
+  two or more processed papers.
 
 ## Configuration files
 
@@ -209,7 +247,21 @@ If the user has an index file, update it with:
 - main tags;
 - one-sentence positioning.
 
-### 6. Taxonomy Gatekeeper: validate
+Also refresh the project comparison page from machine-readable frontmatter when
+the project provides one. Keep a static Markdown table so it works without
+third-party Obsidian plugins.
+
+### 6. Research Companion: prepare reuse artifacts
+
+For core papers:
+
+- create or update a reproduction directory with parameters, runnable code or a
+  precise simulation plan, and generated outputs;
+- add mechanism diagrams and cautious claim cards to the note;
+- update the cross-paper comparison page and claim bank;
+- keep partial reproduction explicitly marked as partial.
+
+### 7. Taxonomy Gatekeeper: validate
 
 Before reporting completion:
 
@@ -223,8 +275,12 @@ Before reporting completion:
   verification rather than guessed;
 - check for encoding problems;
 - check that local temporary files are not treated as final output.
+- check image paths, block anchors, internal figure/formula links, Zotero keys
+  and page links, balanced math delimiters, required evidence sections, metric
+  consistency, and reading/reproduction/citation statuses.
 
 For deterministic tag checks, run `scripts/validate_taxonomy_notes.py`.
+For full-system checks, run `scripts/audit_literature_system.py`.
 
 ## Taxonomy governance rules
 

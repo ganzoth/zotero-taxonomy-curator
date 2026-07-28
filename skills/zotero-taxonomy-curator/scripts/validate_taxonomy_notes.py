@@ -97,6 +97,7 @@ def main() -> int:
 
     errors: List[str] = []
     warnings: List[str] = []
+    checked = 0
 
     for path in iter_note_paths(args.paths):
         try:
@@ -109,6 +110,9 @@ def main() -> int:
 
         label = str(path)
         tags = set(str(x) for x in as_list(fm.get("tags")))
+        if "literature-note" not in tags:
+            continue
+        checked += 1
         missing_base = sorted(base_tags - tags)
         if missing_base:
             errors.append(f"{label}: missing base tags: {missing_base}")
@@ -147,10 +151,9 @@ def main() -> int:
         print(f"FAILED: {len(errors)} error(s), {len(warnings)} warning(s)")
         return 1
 
-    print(f"OK: {len(iter_note_paths(args.paths))} note path(s), {len(warnings)} warning(s)")
+    print(f"OK: {checked} literature note(s), {len(warnings)} warning(s)")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-

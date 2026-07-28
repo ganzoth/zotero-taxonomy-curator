@@ -4,6 +4,8 @@ aliases: []
 tags:
   - literature-note
   - reading-note
+cssclasses:
+  - literature-importance
 created: "{{date}}"
 updated:
 
@@ -15,6 +17,20 @@ author:
 year:
 journal:
 paper_type:
+reading_status: "待读"
+reproduction_status: "未开始"
+reproduced: false
+verified: false
+citation_ready: false
+needs_metadata_fix: false
+
+# Domain-specific numeric fields belong here. Only record source-backed values.
+comparison_metrics: {}
+comparison_dimensions: {}
+
+# Existing Zotero annotation keys. Leave empty to use page-level fallback links.
+zotero_annotation_keys: {}
+
 review_type:
 review_scope:
 review_period:
@@ -47,6 +63,10 @@ relevance:
 | PDF 链接 |  |
 | 文献类型 | research article / review / method paper / case study |
 | 综述类型 | narrative / systematic / bibliometric / scoping / taxonomy / meta-analysis / tutorial |
+| 阅读 / 复现状态 |  |
+
+> [!tip] 跳转规则
+> 图和公式先使用 `[[#^block-id|图/式]]` 精确定位到当前Obsidian笔记。Zotero存在对应批注时使用 `zotero://open-pdf/library/items/<pdf_key>?page=<page>&annotation=<annotation_key>`；没有批注时回退到正确PDF页，不虚构批注键。
 
 ## 标签标记
 
@@ -72,6 +92,17 @@ relevance:
 - **应用场景**：
 - **与既有研究的差异**：
 - **在文献谱系中的位置**：
+
+## 机理关系图（如适用）
+
+> 当设计、机制、扰动和结果之间存在三个以上依赖环节时，用一个小型 Mermaid 图表达。推测关系必须明确标记。
+
+```mermaid
+flowchart LR
+    A["设计变量"] -->|"原文支持的关系"| B["中间机制"]
+    D["扰动变量"] --> B
+    B --> C["性能结果"]
+```
 
 ## 综述论文专用部分（如适用）
 
@@ -146,6 +177,27 @@ $$
 - **敏感性分析 / 消融实验**：
 - **实验局限**：
 
+## 关键结果一览
+
+| 指标 | 数值 / 范围 | 条件与口径 | 证据位置 |
+| --- | --- | --- | --- |
+|  |  |  |  |
+
+## 核心结论—证据矩阵
+
+| 论文主张 | 直接证据 | 支持程度 | 判断理由 |
+| --- | --- | --- | --- |
+|  |  | 强 / 中等 / 弱 / 不支持 |  |
+
+## 实验测量边界与可信度
+
+| 检查项 | 本文情况 | 对结果解读的影响 |
+| --- | --- | --- |
+| 验证层级 |  |  |
+| 指标与测量口径 |  |  |
+| 扰动覆盖范围 |  |  |
+| 重复性与不确定度 |  |  |
+
 ## 主要发现
 
 > 结论应尽量对应原文证据、表格、图或页码；没有证据时标注“待复核”。
@@ -162,6 +214,32 @@ $$
 - **可用于实验或数据对比的内容**：
 - **需要谨慎引用或待复核的内容**：
 
+## 可引用结论卡
+
+> 每条只表达原文直接支持的范围，并链接到本笔记证据。元数据未补全时标记“暂不可正式引用”。
+
+| 用途 | 谨慎表述 | 证据 | 引用状态 |
+| --- | --- | --- | --- |
+| 背景 / 方法比较 / 研究缺口 / 实验对比 |  |  | 可引用 / 待核实 |
+
+## 对目标系统的迁移评估
+
+| 维度 | 原论文 | 迁移时的处理 |
+| --- | --- | --- |
+| 可保留机制 |  |  |
+| 实现或工程约束 |  |  |
+| 数据与验证 |  |  |
+| 风险与保护 |  |  |
+
+## 复现模块
+
+- **复现目录**：
+- **当前状态**：未开始 / 参数录入 / 公式级复现 / 仿真级复现 / 硬件级复现
+- **目标图表或结果**：
+- **已经核对**：
+- **尚未核对**：
+- **复现判据**：说明允许误差、对照量和失败条件。
+
 ## 个人评估与复用价值
 
 - **最有价值的点**：
@@ -169,3 +247,13 @@ $$
 - **对我研究的启发**：
 - **不足与风险**：
 - **后续可追问的问题**：
+
+## 笔记质量检查
+
+- [ ] 元数据、指标、数值和页码均有证据或明确留空
+- [ ] 重要公式使用LaTeX，并说明符号、作用和适用条件
+- [ ] 图表就近解释；数据图说明轴、趋势、条件、结论和边界
+- [ ] 图/公式具有Obsidian块锚点；Zotero链接至少能到正确页
+- [ ] 核心结论均进入“结论—证据矩阵”
+- [ ] 机器可读字段与正文一致
+- [ ] 复现状态和正式引用状态没有被夸大

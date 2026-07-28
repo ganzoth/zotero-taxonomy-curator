@@ -1,0 +1,85 @@
+/*
+ * Literature note importance colors
+ * Scoped to notes with: cssclasses: [literature-importance]
+ */
+
+.literature-importance {
+  --lit-critical: #d93f49;
+  --lit-key: #d97706;
+  --lit-support: #2563c7;
+  --lit-caveat: #8b5cc7;
+}
+
+.theme-dark .literature-importance {
+  --lit-critical: #ff737d;
+  --lit-key: #ffb454;
+  --lit-support: #78a9ff;
+  --lit-caveat: #c69cff;
+}
+
+.literature-importance .imp-critical,
+.literature-importance .imp-key,
+.literature-importance .imp-support,
+.literature-importance .imp-caveat {
+  font-weight: 700;
+}
+
+.literature-importance .imp-critical {
+  color: var(--lit-critical);
+}
+
+.literature-importance .imp-key {
+  color: var(--lit-key);
+}
+
+.literature-importance .imp-support {
+  color: var(--lit-support);
+}
+
+.literature-importance .imp-caveat {
+  color: var(--lit-caveat);
+}
+
+.literature-importance .callout[data-callout="importance-critical"] {
+  --callout-color: 217, 63, 73;
+  --callout-icon: lucide-flame;
+}
+
+.literature-importance
+  .callout[data-callout="importance-critical"]
+  .callout-title,
+.literature-importance
+  .callout[data-callout="importance-critical"]
+  .callout-content {
+  color: var(--lit-critical);
+  font-weight: 650;
+}
+
+.literature-importance .callout[data-callout="importance-key"] {
+  --callout-color: 217, 119, 6;
+  --callout-icon: lucide-key-round;
+}
+
+.literature-importance
+  .callout[data-callout="importance-key"]
+  .callout-title {
+  color: var(--lit-key);
+}
+
+.literature-importance .callout[data-callout="importance-caveat"] {
+  --callout-color: 139, 92, 199;
+  --callout-icon: lucide-triangle-alert;
+}
+
+.literature-importance
+  .callout[data-callout="importance-caveat"]
+  .callout-title {
+  color: var(--lit-caveat);
+}
+
+.literature-importance table .imp-critical,
+.literature-importance table .imp-key,
+.literature-importance table .imp-support,
+.literature-importance table .imp-caveat {
+  white-space: nowrap;
+}

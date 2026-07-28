@@ -1,0 +1,28 @@
+title: "Example WPT paper"
+tags:
+  - literature-note
+  - reading-note
+  - wpt-paper
+year: 2026
+reading_status: "精读完成"
+reproduction_status: "公式级复现"
+citation_ready: true
+
+wpt_topology: "example compensation topology"
+pt_implementation_domain: "circuit-domain PT symmetry"
+gain_implementation: "inverter-based equivalent negative resistance"
+prototype_output_power_w: 50
+frequency_khz: 100
+critical_coupling: 0.05
+stable_distance_mm: 170
+efficiency_pct: 90
+efficiency_boundary: "transfer efficiency under the stated prototype condition"
+
+stability_variables:
+  - coupling
+  - distance
+  - load
+load_test_range_ohm: "15-20"
+control_method: "primary-side estimation and phase control"
+response_time_ms: 80
+target_system_relevance: "Retune parameters and revalidate losses before scaling."
